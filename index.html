@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANC · Лідер у стресі</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#008ECC;--pri-l:#33A8DD;--pri-d:#006FA3;--sec:#FFE241;--sec-l:#FFF0A0;--acc:#FFB10A;--acc-l:#FFF6DC;--bg:#F8F8F8;--card:#FFF;--warm:#FFFCF0;--dark:#0E0E2C;--txt:#1C1E24;--txt-l:#6E6E77;--txt-m:#9B9B9B;--brd:#E7E7E7;--ok:#27AE60;--warn:#FFB10A;--bad:#E74C3C;--soft:#EAF6FC}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}.app{max-width:780px;margin:0 auto;padding:0 16px 60px}h1,h2,h3{font-family:'Playfair Display',serif;color:var(--dark)}
+.hdr{text-align:center;padding:28px 0 20px;border-bottom:3px solid var(--sec);margin-bottom:20px}.hdr-badge{display:inline-block;background:var(--pri);color:#fff;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:16px;margin-bottom:10px}.hdr h1{font-size:26px;line-height:1.2;margin-bottom:6px}.hdr p{color:var(--txt-l);font-size:14px;max-width:460px;margin:0 auto}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:20px}.prog-track{flex:1;height:5px;background:var(--brd);border-radius:3px;overflow:hidden}.prog-fill{height:100%;background:linear-gradient(90deg,var(--pri),var(--sec));border-radius:3px;transition:width .5s}.prog-lbl{font-size:11px;font-weight:600;color:var(--txt-m)}
+.tabs{display:flex;gap:2px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px}.tab{flex:1;min-width:0;padding:8px 2px;border:none;background:var(--card);border-radius:8px;cursor:pointer;text-align:center;transition:all .2s;border:2px solid transparent;font-family:inherit}.tab:hover{background:var(--soft)}.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}.tab.done{border-color:var(--ok)}.tab-i{font-size:13px;display:block;margin-bottom:1px;font-weight:700}.tab-l{font-size:7.5px;font-weight:600;letter-spacing:.2px}.tab.on .tab-l{color:#fff}
+.card{background:var(--card);border-radius:14px;padding:24px;margin-bottom:16px;border:1px solid var(--brd);box-shadow:0 2px 10px rgba(0,0,0,.03)}.card-a{border-left:4px solid var(--acc)}.card-b{border-left:4px solid var(--pri)}.card-r{border-left:4px solid var(--bad)}.card h2{font-size:20px;margin-bottom:8px}.card h3{font-size:16px;margin-bottom:8px}.card>p,.card .p{color:var(--txt-l);font-size:13.5px;margin-bottom:8px;line-height:1.65}
+.btn{padding:10px 24px;border:none;border-radius:10px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .2s;display:inline-block}.btn-p{background:var(--pri);color:#fff}.btn-p:hover{background:var(--pri-d)}.btn-o{background:transparent;border:2px solid var(--pri);color:var(--pri)}.btn-o:hover{background:var(--pri);color:#fff}.btn-a{background:var(--sec);color:var(--dark)}.btn-a:hover{background:#F5D83A}.btn-s{padding:7px 16px;font-size:11px}
+.ig-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.ig-card{background:var(--dark);border-radius:14px;padding:20px;text-align:center;color:#fff;position:relative;overflow:hidden}.ig-card::after{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:var(--pri);opacity:.15;border-radius:0 0 0 60px}.ig-num{font-size:42px;font-weight:700;font-family:'Playfair Display',serif;line-height:1;margin-bottom:4px}.ig-num .pct{font-size:24px;opacity:.7}.ig-label{font-size:11px;color:rgba(255,255,255,.7);line-height:1.3}.ig-card.accent{background:linear-gradient(135deg,var(--pri),var(--pri-d))}.ig-card.warn-c{background:linear-gradient(135deg,#E67E22,#D35400)}.ig-card.bad-c{background:linear-gradient(135deg,var(--bad),#C0392B)}
+.ig-mini{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.ig-mini-card{flex:1;min-width:120px;background:var(--soft);border-radius:10px;padding:12px;text-align:center;border:1px solid var(--brd)}.ig-mini-num{font-size:26px;font-weight:700;color:var(--pri);font-family:'Playfair Display',serif}.ig-mini-label{font-size:10px;color:var(--txt-l);line-height:1.2;margin-top:2px}
+.sci{display:flex;gap:14px;padding:16px;border-radius:12px;margin-bottom:10px;background:var(--soft);border-left:4px solid var(--pri);align-items:flex-start}.sci-w{background:var(--warm);border-left-color:var(--acc)}.sci-r{background:#FFF5F5;border-left-color:var(--bad)}.sci-g{background:#F0FAF0;border-left-color:var(--ok)}.sci-ic{font-size:14px;flex-shrink:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.7);font-weight:700;color:var(--pri)}.sci-r .sci-ic{color:var(--bad)}.sci-w .sci-ic{color:#E67E22}.sci-g .sci-ic{color:var(--ok)}.sci h4{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--dark)}.sci p{font-size:13px;color:var(--txt-l);margin:0 0 6px;line-height:1.6}.sci strong{color:var(--txt)}
+.quote{font-style:italic;font-size:13.5px;color:var(--txt);padding:16px 20px;background:var(--warm);border-radius:10px;border-left:3px solid var(--sec);margin:14px 0;line-height:1.6}
+.rule{padding:16px;border-radius:12px;margin-bottom:10px;background:#fff;border:1px solid var(--brd)}.rule-num{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--pri);color:#fff;text-align:center;line-height:26px;font-weight:700;font-size:12px;margin-right:10px;flex-shrink:0}.rule-head{display:flex;align-items:center;margin-bottom:6px}.rule h4{font-size:14px;font-weight:600;color:var(--dark);margin:0}.rule p{font-size:13px;color:var(--txt-l);margin:0 0 6px;padding-left:36px;line-height:1.6}.rule .ex{font-size:12px;padding:7px 12px;border-radius:6px;margin:4px 0 4px 36px;display:block;line-height:1.4}.rule .ex-g{background:#F0FAF0;color:#1B7A3D;border:1px solid #C8E6C9}.rule .ex-b{background:#FFF5F5;color:#B71C1F;border:1px solid #FFCDD2}
+.nvc{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:12px;margin-bottom:8px;background:var(--soft);border-left:4px solid var(--pri)}.nvc-n{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}.nvc-c h4{font-size:14px;font-weight:600;margin-bottom:4px}.nvc-c p{font-size:12.5px;color:var(--txt-l);margin:0 0 4px;line-height:1.5}.nvc-ex{margin-top:4px;padding:7px 12px;background:#fff;border-radius:6px;font-size:12px;border:1px solid var(--brd);line-height:1.4}
+.bq{padding:14px 0;border-bottom:1px solid var(--brd)}.bq:last-child{border-bottom:none}.bq-t{font-size:13.5px;font-weight:500;margin-bottom:8px}.bq-row{display:flex;gap:6px}.bq-o{flex:1;padding:8px 2px;border:2px solid var(--brd);border-radius:8px;background:#fff;cursor:pointer;font-size:10px;font-weight:500;text-align:center;transition:all .15s;color:var(--txt-l);font-family:inherit}.bq-o:hover{border-color:var(--pri-l)}.bq-o.on{border-color:var(--pri);background:var(--pri);color:#fff}
+.meter{height:14px;background:var(--brd);border-radius:7px;overflow:hidden;margin:6px 0}.meter-f{height:100%;border-radius:7px;transition:width .8s}.meter-ls{display:flex;justify-content:space-between;font-size:10px;color:var(--txt-m)}
+.sc-setup{background:var(--warm);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--brd)}.sc-setup-t{font-size:13px;color:var(--txt-l)}.sc-sit{background:#fff;border-radius:12px;padding:16px;border:1px solid var(--brd);margin-bottom:12px}.sc-sit-q{font-size:14px;font-weight:500;line-height:1.5;margin-bottom:12px;padding-left:12px;border-left:3px solid var(--acc);white-space:pre-line}
+.sc-opt{padding:12px 16px;border:2px solid var(--brd);border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:13px;transition:all .2s;background:#fff;text-align:left;width:100%;font-family:inherit;display:block;line-height:1.4}.sc-opt:hover{border-color:var(--pri-l);background:var(--soft)}.sc-opt.good{border-color:var(--ok);background:#F0FAF0;cursor:default}.sc-opt.mid{border-color:var(--warn);background:#FFFBF0;cursor:default}.sc-opt.bad{border-color:var(--bad);background:#FFF5F5;cursor:default}.sc-opt.dim{opacity:.4;pointer-events:none}
+.sc-fb{padding:12px 16px;border-radius:10px;margin-top:8px;margin-bottom:16px;font-size:12.5px;line-height:1.5;animation:fadeIn .4s}.sc-fb.good{background:#F0FAF0;border:1px solid var(--ok);color:#1B7A3D}.sc-fb.mid{background:#FFFBF0;border:1px solid var(--warn);color:#946200}.sc-fb.bad{background:#FFF5F5;border:1px solid var(--bad);color:#B71C1F}@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sc-pick{padding:16px;border:2px solid var(--brd);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all .2s;background:#fff}.sc-pick:hover{border-color:var(--pri-l);transform:translateY(-1px);box-shadow:0 3px 12px rgba(0,0,0,.05)}.sc-pick-t{font-weight:600;font-size:14px;margin-bottom:3px}.sc-pick-d{font-size:12px;color:var(--txt-l)}
+.ref-sec{margin-bottom:20px}.ref-sec-hdr{font-weight:600;font-size:14px;margin-bottom:10px}.ref-chip{display:inline-block;padding:8px 14px;border:2px solid var(--brd);border-radius:20px;margin:0 6px 6px 0;cursor:pointer;font-size:12.5px;transition:all .15s;background:#fff;font-family:inherit;line-height:1.3}.ref-chip:hover{border-color:var(--pri-l);background:var(--soft)}.ref-chip.on{border-color:var(--pri);background:var(--soft);color:var(--pri-d);font-weight:600}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px}.badge{padding:4px 10px;border-radius:14px;font-size:10px;font-weight:600}.badge-on{background:var(--pri);color:#fff}.badge-off{background:var(--brd);color:var(--txt-m)}
+.intro-card{background:linear-gradient(135deg,var(--soft) 0%,var(--warm) 100%);border-radius:16px;padding:28px;border:1px solid var(--brd);margin-bottom:16px}.intro-quote{font-size:14px;line-height:1.75;color:var(--txt)}.intro-sign{margin-top:16px;font-size:13px;font-weight:600;color:var(--pri)}
+.hidden{display:none}.sep{height:1px;background:var(--brd);margin:16px 0}
+@media(max-width:600px){.card{padding:18px 14px}.hdr h1{font-size:22px}.bq-row{flex-wrap:wrap}.bq-o{min-width:calc(33% - 4px)}.tab-l{font-size:7px}.sci{flex-direction:column;gap:8px}.ig-grid{grid-template-columns:1fr 1fr}.ig-num{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <span class="hdr-badge">ANC · Гайд для керівників</span>
+    <h1>Лідер у стресі: гайд з комунікації</h1>
+    <p>Як розмовляти з командою, керівництвом і собою — коли всі на межі</p>
+  </div>
+  <div id="intro">
+    <div class="intro-card">
+      <div class="intro-quote">
+        Привіт!<br><br>
+        Останнім часом усім нам непросто. Ми працюємо в реальності, де напруга, втома, тривога і внутрішнє виснаження часто стають фоном звичайного дня. І в таких умовах іноді найскладніше — не задачі, не дедлайни і навіть не виклики, а просте людське спілкування.<br><br>
+        Ми можемо бути більш різкими, менш терплячими, гостріше реагувати на слова, тон чи повідомлення. І це не тому, що ми стали гіршими. Це тому, що ми втомлені. У кожного свій стан, своя межа, своя внутрішня боротьба, про яку інші можуть навіть не здогадуватись.<br><br>
+        Саме тому сьогодні так важливо бути трохи уважнішими одне до одного. Трохи м'якшими в словах. Трохи терплячішими в реакціях. І трохи більш людяними — навіть тоді, коли самим нелегко.<br><br>
+        Для менеджерів у цьому є особлива роль. Не тому, що ви не маєте права на втому чи емоції. А тому, що саме ваші слова, інтонація, спосіб реагування часто стають для команди точкою опори. Іноді одна спокійна відповідь, одне коректне слово чи проста людська повага можуть втримати чийсь день від зайвої напруги.<br><br>
+        Цей міні-гайд — не про ідеальну комунікацію і не про те, як «треба правильно». Він про прості речі, які допомагають нам залишатися людьми одне для одного навіть у непрості часи. Тут немає оцінок чи повчань — лише знайомі ситуації, трохи спостережень і кілька інструментів, які, можливо, стануть у пригоді вже завтра.<br><br>
+        І якщо відчуваєте, що напруги всередині вже занадто багато, що складно стриматись або спокійно пройти через якусь ситуацію — будь ласка, не залишайтесь із цим наодинці. Наберіть мене. Поговоримо, подумаємо разом і знайдемо рішення.
+      </div>
+      <div class="intro-sign">Юлія, HRD</div>
+    </div>
+    <div class="card" style="padding:20px">
+      <h3 style="text-align:center;margin-bottom:4px">Виснаження як реальність</h3>
+      <p style="text-align:center;margin-bottom:14px">Дані, які варто знати кожному керівнику</p>
+      <div class="ig-grid">
+        <div class="ig-card bad-c"><div class="ig-num">91<span class="pct">%</span></div><div class="ig-label">загальний рівень стресу<br>в Україні</div></div>
+        <div class="ig-card accent"><div class="ig-num">57<span class="pct">%</span></div><div class="ig-label">імітують продуктивність<br>на роботі</div></div>
+        <div class="ig-card warn-c"><div class="ig-num">42<span class="pct">%</span></div><div class="ig-label">думали звільнитись<br>через вигорання</div></div>
+        <div class="ig-card"><div class="ig-num">70<span class="pct">%</span></div><div class="ig-label">добробуту команди<br>залежить від менеджера</div></div>
+      </div>
+      <p style="text-align:center;font-size:10px;color:var(--txt-m);margin-top:8px">Для порівняння: Велика Британія — 27%, Німеччина — 52%, Європа — 42-48%. ТОП причини стресу в Україні: соціально-політична ситуація (51%), робота (45%), фінансові проблеми (43%)</p>
+    </div>
+    <div style="text-align:center;margin-top:4px"><button class="btn btn-p" style="padding:14px 40px;font-size:15px" onclick="go()">Почати гайд</button></div>
+  </div>
+  <div id="main" class="hidden">
+    <div class="prog"><div class="prog-track"><div class="prog-fill" id="pF" style="width:0%"></div></div><span class="prog-lbl" id="pL">0%</span></div>
+    <div class="tabs" id="tR"></div>
+    <div id="mc"></div>
+  </div>
+</div>
+<script>
+const T=[{id:'burnout',l:'Діагностика',i:'01'},{id:'science',l:'Мозок',i:'02'},{id:'toxic',l:'Агресія',i:'03'},{id:'rules',l:'Як діяти',i:'04'},{id:'sandwich',l:'Між вогнів',i:'05'},{id:'battery',l:'Батарейка',i:'06'},{id:'nvc',l:'NVC',i:'07'},{id:'roleplay',l:'Практика',i:'08'},{id:'finish',l:'Фініш',i:'★'}];
+const MN=T.length-1;let ct='burnout',dn=[],ba={},sr={},ra={},rs=false,as=null,ss=0,sp=null,sps=[];
+function go(){document.getElementById('intro').classList.add('hidden');document.getElementById('main').classList.remove('hidden');rT();rM();}
+function rT(){document.getElementById('tR').innerHTML=T.map(t=>`<button class="tab${t.id===ct?' on':''}${dn.includes(t.id)?' done':''}" onclick="sw('${t.id}')"><span class="tab-i">${dn.includes(t.id)?'✓':t.i}</span><span class="tab-l">${t.l}</span></button>`).join('');const p=Math.round((dn.length/MN)*100);document.getElementById('pF').style.width=p+'%';document.getElementById('pL').textContent=p+'%';}
+function sw(id){ct=id;rT();rM();window.scrollTo({top:200,behavior:'smooth'});}
+function cm(id){if(!dn.includes(id))dn.push(id);const i=T.findIndex(t=>t.id===id);if(i<T.length-1)ct=T[i+1].id;rT();rM();window.scrollTo({top:200,behavior:'smooth'});}
+function rM(){document.getElementById('mc').innerHTML=({burnout:mB,science:mSc,toxic:mTx,rules:mRl,sandwich:mSw,battery:mBt,nvc:mNv,roleplay:mRp,finish:mFn}[ct]||mFn)();}
+function ms(items){return`<div class="ig-mini">${items.map(([n,l])=>`<div class="ig-mini-card"><div class="ig-mini-num">${n}</div><div class="ig-mini-label">${l}</div></div>`).join('')}</div>`;}
+
+// ═══ BURNOUT ═══
+const BQ=["Наприкінці дня я відчуваю себе повністю спустошеним/ою","Мені важко зосередитись на розмові, яка потребує уваги і емпатії","Я помічаю, що реагую різкіше, ніж зазвичай — в листах, розмовах, на зустрічах","Я уникаю або свідомо відкладаю складні розмови з командою чи керівництвом","Рішення, які раніше давались легко, тепер викликають внутрішній опір","Я відчуваю, що моя робота втрачає сенс або перетворюється на рутинне виживання","Відпочинок не відновлює — навіть після вихідних я повертаюсь втомленим/ою","Мені стало байдуже там, де раніше було важливо — і це мене самого/саму лякає"];
+const BO=[{l:"Ніколи",v:0},{l:"Рідко",v:1},{l:"Іноді",v:2},{l:"Часто",v:3},{l:"Завжди",v:4}];
+function mB(){
+  if(ba._d){const t=Object.entries(ba).filter(([k])=>k!=='_d').reduce((a,[,v])=>a+v,0);const p=Math.round((t/(BQ.length*4))*100);
+    let l;if(p<25)l={t:"Ресурсний стан",d:"Ви в хорошій формі. Але навіть з ресурсу варто знати інструменти — для себе і для своєї команди, яка може бути в іншому стані.",c:"var(--ok)"};else if(p<50)l={t:"Початкова втома",d:"Є ознаки навантаження. На цьому рівні ви ще можете не помічати, як змінюється ваша комунікація — але оточення вже помічає. Саме час звернути увагу.",c:"var(--warn)"};else if(p<70)l={t:"Помітне виснаження",d:"Ваш організм і психіка сигналізують. На цьому рівні комунікація страждає системно: ви уникаєте розмов, реагуєте на автоматі, втрачаєте здатність слухати. Це не слабкість — це виснаження ресурсу.",c:"#E67E22"};else l={t:"Критичне вигорання",d:"Це серйозно. На цьому рівні потрібна не просто інформація, а підтримка. Будь ласка, не залишайтесь із цим — зверніться до HR, до психолога, або просто до людини, якій довіряєте.",c:"var(--bad)"};
+    return`<div class="card" style="text-align:center"><div style="font-size:32px;font-weight:700;color:${l.c};font-family:'Playfair Display',serif;margin:8px 0">${p}%</div><div style="font-size:16px;font-weight:600;color:${l.c}">${l.t}</div><p style="margin-top:8px;max-width:500px;display:inline-block">${l.d}</p><div class="meter" style="max-width:360px;margin:14px auto 0"><div class="meter-f" style="width:${p}%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--bad))"></div></div><div class="meter-ls" style="max-width:360px;margin:0 auto"><span>Ресурс</span><span>Втома</span><span>Виснаження</span><span>Вигорання</span></div></div>
+    <div class="card card-a"><h3>Чому це важливо для керівника</h3><p>Ваш стан — це не лише ваша особиста справа. Дослідження Gallup показують, що <strong>менеджер визначає до 70% варіативності</strong> в залученості і добробуті команди. Коли ви на 70% — ваша команда це відчуває. Коли ви на 30% — теж. Розуміння свого стану — це перший управлінський крок.</p><button class="btn btn-p" style="margin-top:12px" onclick="cm('burnout')">Далі: що відбувається з мозком</button></div>`;
+  }
+  const n=Object.keys(ba).length;
+  return`<div class="card"><h2>Де я зараз?</h2><p>Перш ніж говорити про інструменти — важливо чесно оцінити свій поточний стан. Ці 8 тверджень сформульовані спеціально для керівників. Оцініть кожне за останні 2 тижні.</p><p>Ваші відповіді бачите тільки ви. Тут немає «правильних» результатів.</p></div><div class="card">${BQ.map((q,i)=>`<div class="bq"><div class="bq-t">${i+1}. ${q}</div><div class="bq-row">${BO.map(o=>`<button class="bq-o${ba[i]===o.v?' on':''}" onclick="ba[${i}]=${o.v};rM()">${o.l}</button>`).join('')}</div></div>`).join('')}<div style="text-align:center;margin-top:16px"><button class="btn btn-p" ${n<BQ.length?'disabled style="opacity:.4"':''} onclick="ba._d=true;rM()">Показати результат (${n}/${BQ.length})</button></div></div>`;
+}
+
+// ═══ SCIENCE ═══
+function mSc(){
+  return`<div class="card"><h2>Що відбувається з мозком під стресом</h2><p>Це блок, який багато що пояснить. Не про «мотивацію» і не про «треба зібратися». А про нейробіологію — чому навіть розумні, досвідчені, відповідальні люди під стресом кажуть і роблять те, чого потім шкодують.</p></div>
+  ${ms([['12мс','мигдалина реагує<br>швидше за свідомість'],['91%','українців під<br>хронічним стресом'],['57%','імітують<br>продуктивність']])}
+
+  <div class="sci"><div class="sci-ic">1</div><div><h4>Мигдалина перехоплює управління</h4>
+  <p>У глибині мозку є маленька структура — мигдалина (amygdala). Її задача — сканувати оточення на загрози. Коли вона щось розпізнає як небезпеку — дедлайн, різкий тон, конфлікт, тривожну новину — вона миттєво вмикає режим <strong>«бий або тікай»</strong>.</p>
+  <p>Це відбувається за <strong>12 мілісекунд</strong> — набагато швидше, ніж свідомість встигає включитись (їй потрібно ~500мс). Тому ви <strong>спочатку відреагували — а потім зрозуміли, що зробили</strong>. Різкий коментар у чаті. Підвищений тон на зустрічі. Різке «ні» без пояснення.</p>
+  <p><strong>Це не поганий характер. Це мигдалина, яка працює швидше за свідомість.</strong></p></div></div>
+
+  <div class="sci"><div class="sci-ic">2</div><div><h4>Префронтальна кора «відключається»</h4>
+  <p>Префронтальна кора — це та частина мозку, яка відповідає за все, що робить вас хорошим керівником: <strong>емпатію, стратегічне мислення, контроль імпульсів, здатність слухати і розуміти контекст</strong>.</p>
+  <p>Під стресом ця зона буквально отримує менше крові і кисню. Ресурси перенаправляються на «виживання». Чим вищий стрес — тим менше доступу до ваших найкращих управлінських якостей.</p>
+  <p>Ось чому під стресом навіть досвідчені керівники: говорять коротше і різкіше, ніж зазвичай; не чують нюанси і підтекст; приймають рішення «на автоматі»; втрачають здатність бачити ситуацію очима іншого; спрощують складне до «чорного і білого».</p></div></div>
+
+  <div class="sci sci-w"><div class="sci-ic">!</div><div><h4>Хронічний стрес — це принципово інший стан</h4>
+  <p>Важливо розрізняти два стани. <strong>Гострий стрес</strong> — це одна складна розмова, один важкий день. Організм реагує, потім відновлюється за годину-дві. Це нормально і навіть корисно — мобілізує ресурси.</p>
+  <p><strong>Хронічний стрес</strong> — це коли ви живете в ньому місяцями і роками. Це реальність для більшості українців зараз. При хронічному стресі кортизол (гормон стресу) постійно підвищений. Він <strong>руйнує нейронні зв'язки</strong>, зменшує об'єм гіпокампу (пам'ять), послаблює імунну систему.</p>
+  <p>Ви не просто «втомились» — <strong>ваш мозок працює в аварійному режимі вже тривалий час</strong>. І те, що ви все ще функціонуєте — це вже ознака величезної сили, а не «мінімуму».</p></div></div>
+
+  <div class="quote">«Вигорання — це не відсутність мотивації. Це присутність занадто тривалого стресу без достатнього відновлення. І це не індивідуальна проблема — це системна реальність.»</div>
+
+  <div class="sci"><div class="sci-ic">3</div><div><h4>Вікно толерантності: чому дрібниці тепер виводять з рівноваги</h4>
+  <p>У психології є поняття <strong>«вікно толерантності»</strong> (window of tolerance) — це зона, в якій ви здатні нормально думати, відчувати, слухати і реагувати адекватно ситуації. В нормі це вікно досить широке.</p>
+  <p>При хронічному стресі воно <strong>різко звужується</strong>. Те, що раніше було дрібницею — зміна плану, запитання колеги, навіть інтонація в повідомленні — тепер може викликати неадекватно сильну реакцію: спалах роздратування, бажання все кинути або повне «вимикання».</p>
+  <p><strong>Якщо ви помічаєте за собою, що речі, які раніше не чіпляли, тепер викликають сильну реакцію — це не «ви стали слабшим». Це звужене вікно толерантності.</strong></p></div></div>
+
+  <div class="sci"><div class="sci-ic">4</div><div><h4>Три автоматичні реакції на загрозу</h4>
+  <p>Коли мигдалина перехоплює управління, є три типових сценарії. Розпізнавання своєї «улюбленої» реакції — перший крок до того, щоб мати вибір.</p>
+  <p><strong>«Бий» (fight)</strong> — різкість, роздратування, підвищений тон, сарказм, директивність. «Ти що, сам не бачиш?!» «Скільки разів повторювати?» Це реакція, яка часто властива людям на керівних позиціях.</p>
+  <p><strong>«Тікай» (flight)</strong> — уникання складних розмов, перенесення зустрічей, ховання в операційці. «Потім поговоримо.» «Давай не зараз.» Задачі робляться, але людський контакт зникає.</p>
+  <p><strong>«Завмри» (freeze)</strong> — ступор, нездатність зібрати думки, пасивність. «Ну добре, як скажете.» «Мені все одно.» Зовні виглядає як байдужість, всередині — перевантаження.</p>
+  <p>Жодна з цих реакцій не є «поганою» або «неправильною» — вони автоматичні. <strong>Але коли ви їх розпізнаєте — у вас з'являється вибір.</strong></p></div></div>
+
+  <div class="card card-a"><h3>Головне з цього блоку</h3><p>Ваша реакція під стресом — це не ваш характер, не ваш вибір і не ваша «слабкість». Це нейробіологія в умовах, в яких ми всі живемо. Але саме розуміння механізму дає вам <strong>паузу між стимулом і реакцією</strong>. І саме в цій паузі — ваша свобода як керівника.</p><button class="btn btn-p" style="margin-top:12px" onclick="cm('science')">Далі: агресія і токсичність</button></div>`;
+}
+
+// ═══ TOXIC ═══
+function mTx(){
+  return`<div class="card"><h2>Агресія, токсичність і що за ними стоїть</h2><p>Коли команда і керівництво працюють у хронічному стресі — комунікація неминуче стає жорсткішою. Листи стають коротшими і різкішими. Зустрічі — напруженішими. Конфлікти виникають на рівному місці. Це не означає, що люди стали поганими. Але це потребує розуміння і конкретних дій з вашого боку.</p></div>
+
+  <div class="sci sci-r"><div class="sci-ic">!</div><div><h4>Агресія виснаженої людини — це майже завжди крик про допомогу</h4>
+  <p>Коли людина різко відповідає, підвищує голос, пише саркастичні коментарі або замикається в холодному мовчанні — за цим стоїть <strong>невисловлена потреба</strong>. Потреба у безпеці. У визнанні. У контролі. У відпочинку. У тому, щоб хтось просто помітив, що їй важко.</p>
+  <p>Це не виправдання агресії. Агресія завжди залишається неприйнятною формою комунікації. Але це <strong>пояснення</strong>, яке допомагає вам як керівнику не приймати все на свій рахунок — і реагувати стратегічно, а не емоційно.</p></div></div>
+
+  ${ms([['42%','думали звільнитись<br>через вигорання'],['45%','називають роботу<br>причиною стресу №2']])}
+
+  <div class="card"><h3>4 форми токсичної комунікації, які підсилюються стресом</h3>
+  <p>Ці патерни варто знати «в обличчя» — щоб розпізнавати і у інших, і у себе.</p>
+
+  <div class="sci sci-r" style="margin-top:10px"><div class="sci-ic">1</div><div><h4>Знецінення</h4>
+  <p>«Та що ти скаржишся, всім важко.» «Ну і що, я теж не спав.» «Інші справляються і нічого.»</p>
+  <p>Людина, яка знецінює, часто хоче показати, що розуміє ситуацію. Але натомість транслює: <strong>твій біль не має значення, твої труднощі не варті уваги</strong>. Це одна з найруйнівніших форм комунікації, бо закриває довіру миттєво.</p>
+  <p>Для керівника це особливо небезпечно: якщо ваша команда відчуває, що її досвід знецінюють — вона перестане ділитися проблемами. Ви будете останнім, хто дізнається, що щось не так.</p></div></div>
+
+  <div class="sci sci-r"><div class="sci-ic">2</div><div><h4>Пасивна агресія</h4>
+  <p>«Ну звісно, як завжди...» «Ні-ні, все нормально» (з інтонацією, яка каже протилежне). «Я ж нічого не кажу» (з виразом обличчя, який каже все).</p>
+  <p>Пасивна агресія виникає, коли людина <strong>не може або не наважується висловити злість прямо</strong> — через субординацію, страх конфлікту або звичку. Злість не зникає — вона витікає непрямо: через сарказм, затримки, «забуті» задачі, формальність замість співпраці.</p></div></div>
+
+  <div class="sci sci-r"><div class="sci-ic">3</div><div><h4>Звинувачення замість прохання</h4>
+  <p>«Чому ти знову не зробив?!» «Скільки разів повторювати?!» «Ви що, самі не розумієте?»</p>
+  <p>Стрес <strong>вимикає здатність формулювати прохання</strong> — залишаються тільки претензії. Мозок у режимі загрози не вміє конструювати: «Мені важливо, щоб звіт був до 17:00. Що потрібно, щоб це сталося?» Він видає: «Чому знову не готово?!»</p>
+  <p>Як керівник, ви маєте найбільший вплив саме тут: <strong>заміна однієї звинувачувальної фрази на запитання</strong> змінює всю динаміку розмови.</p></div></div>
+
+  <div class="sci sci-r"><div class="sci-ic">4</div><div><h4>Мовчання як покарання</h4>
+  <p>Ігнорування повідомлень. Відсутність відповіді на запитання. Холодна формальність замість нормального спілкування. Виключення з обговорень.</p>
+  <p>Це може бути як свідомою маніпуляцією, так і просто тим, що людина не має сил розмовляти. <strong>Різниця — в наміренні і систематичності.</strong> Якщо людина зазвичай відкрита, а зараз замкнулась — це скоріше виснаження. Якщо це звичний патерн тиску — це інша історія.</p></div></div></div>
+
+  <div class="card card-b"><h3>Як відрізнити: людина виснажена чи це токсичний патерн?</h3>
+  <p>Це одне з найважливіших розрізнень для керівника, бо від нього залежить ваша стратегія.</p>
+  <p><strong>Виснаження:</strong> поведінка змінилась нещодавно; є контекст (навантаження, особисті обставини, війна); людина може визнати, що була не права; їй самій некомфортно від своєї поведінки; після відпочинку стає краще.</p>
+  <p><strong>Токсичний патерн:</strong> так було завжди або довго; людина не визнає проблему; поведінка систематична і спрямована; немає спроб змінитись; оточення боїться або уникає цю людину.</p>
+  <p style="color:var(--txt);font-weight:600;margin-top:10px">Перше потребує підтримки і розуміння. Друге потребує чітких меж і, можливо, жорстких управлінських рішень. І те, і інше потребує від вас чіткої комунікації.</p></div>
+
+  <div class="card card-a"><button class="btn btn-p" onclick="cm('toxic')">Далі: конкретні правила</button></div>`;
+}
+
+// ═══ RULES ═══
+function mRl(){
+  return`<div class="card"><h2>Як діяти: правила для складних моментів</h2><p>Три великих блоки практичних інструментів. Кожне правило — перевірене дослідженнями і практикою. Вони працюють не тому, що «так правильно», а тому, що враховують нейробіологію стресу.</p></div>
+
+  <div class="card"><h3>Блок 1: Деескалація — як зупинити конфлікт, що розгорається</h3>
+  <p>Ці правила працюють і для зустрічей, і для листування, і для розмов один на один.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>Знизьте гучність — буквально</h4></div>
+  <p>Говоріть тихіше і повільніше, ніж зазвичай. Це не слабкість — це нейробіологічний прийом. Нервова система людини <strong>«дзеркалить»</strong> того, хто поруч (дзеркальні нейрони). Якщо ви сповільнились — співрозмовник почне сповільнюватись теж. Якщо ви підвищили тон — він підвищить у відповідь.</p>
+  <p>Для керівників це подвійно важливо: ваш тон задає тон всієї зустрічі.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Назвіть емоцію, яку бачите</h4></div>
+  <p>«Я бачу, що ця ситуація тебе сильно зачепила.» «Схоже, зараз дуже напружено.» Нейронаука називає це <strong>affect labeling</strong> — коли емоцію називають вголос, активність мигдалини знижується. Буквально: назвати емоцію = зменшити її інтенсивність.</p>
+  <p>Це працює і для ваших власних емоцій: «Я зараз відчуваю роздратування» — сказати це собі достатньо, щоб отримати кілька секунд контролю.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">3</span><h4>Відповідайте на потребу, а не на зміст звинувачення</h4></div>
+  <p>Коли людина кричить «Вам всім байдуже!» — зміст неточний, але <strong>потреба реальна</strong>: бути поміченим, отримати підтримку, відчути, що хтось чує. Якщо ви відповісте на зміст — буде суперечка. Якщо на потребу — буде діалог.</p>
+  <div class="ex ex-g">«Я чую, що тобі важливо, щоб твою роботу помітили. Розкажи більше.»</div>
+  <div class="ex ex-b">«Це неправда! Ми всі тут працюємо не менше за тебе!»</div></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">4</span><h4>Запропонуйте паузу — і поясніть навіщо</h4></div>
+  <p>«Давай зробимо перерву на 10-15 хвилин і повернемось до цього.» Пауза — не втеча і не уникання. Це усвідомлена стратегія: за 10-15 хвилин рівень кортизолу починає знижуватись, префронтальна кора «вмикається» назад, і та сама розмова піде зовсім інакше.</p>
+  <p>Важливо: не кажіть «заспокойся» — це провокує. Скажіть «мені потрібна пауза, щоб краще тебе почути».</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">5</span><h4>Приберіть аудиторію</h4></div>
+  <p>Конфлікт при свідках ескалюється майже завжди — бо людям потрібно «зберегти обличчя». Це особливо актуально для керівників: ваш авторитет робить публічну суперечку ще напруженішою для підлеглого. <strong>Переведіть розмову один на один.</strong></p></div></div>
+
+  <div class="sep"></div>
+
+  <div class="card"><h3>Блок 2: Як не провокувати — що прибрати зі свого мовлення</h3>
+  <p>Часто ми провокуємо конфлікт несвідомо — звичками мовлення, які здаються нормальними.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>Прибрати «ти завжди» і «ти ніколи»</h4></div>
+  <p>Узагальнення — тригер №1. Мозок людини миттєво відчуває несправедливість і вмикає захист замість слухання. Навіть якщо «ти завжди» — це правда, ця форма робить неможливим діалог.</p>
+  <div class="ex ex-g">«Цього тижня звіт був пізно тричі — давай обговоримо, що відбувається» (конкретно, з відкритістю)</div>
+  <div class="ex ex-b">«Ти ніколи не здаєш вчасно» (узагальнення, що закриває розмову)</div></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Замінити «чому ти...?» на «що трапилось?»</h4></div>
+  <p>«Чому ти не зробив?» — це звинувачення в формі питання. Людина відчуває атаку і починає виправдовуватись або атакувати у відповідь. «Що трапилось?» або «Що завадило?» — це справжнє запитання, яке відкриває діалог і показує, що вам цікава причина, а не покарання.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">3</span><h4>Не давайте непрошені поради</h4></div>
+  <p>Коли людина ділиться проблемою — вона часто хоче бути <strong>почутою</strong>, а не «виправленою». Особливо це стосується ситуацій з емоційним навантаженням. Одне просте запитання змінює все: <strong>«Ти зараз хочеш пораду чи щоб я просто послухав/ла?»</strong></p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">4</span><h4>Не порівнюйте</h4></div>
+  <p>«Подивись на інших — їм ще складніше.» Це одна з найчастіших реакцій, і одна з найшкідливіших. Порівняння з іншими <strong>знецінює</strong> індивідуальний досвід і закриває людину. Кожен має право на свій рівень втоми — навіть якщо об'єктивно комусь важче.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">5</span><h4>Слідкуйте за інтонацією, не тільки за словами</h4></div>
+  <p>Дослідження показують, що <strong>до 70% сприйняття повідомлення — це тон</strong>, а не зміст. «Добре» з теплою інтонацією і «Добре» з холодним роздратуванням — це два абсолютно різних повідомлення. В листуванні це ще складніше: відсутність тону = людина додає свій, зазвичай найгірший.</p></div></div>
+
+  <div class="sep"></div>
+
+  <div class="card"><h3>Блок 3: Як не брати близько до серця</h3>
+  <p>Це, мабуть, найскладніше. Особливо для керівників, які звикли нести відповідальність за все. Але є конкретні техніки.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>Відділіть поведінку від людини</h4></div>
+  <p>«Ця людина <strong>зараз</strong> поводиться агресивно» — це не те саме, що «ця людина — агресор». Поведінка під стресом — тимчасова. Коли ви це пам'ятаєте, легше не приймати кожен випад як персональну атаку.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Задайте собі запитання: «Це про мене?»</h4></div>
+  <p>Коли хтось кричить, критикує або поводиться холодно — зупиніться і запитайте себе: <strong>ця людина реагує на МЕНЕ — чи на свій стрес, втому, страх, біль?</strong> За статистикою, у 80% випадків відповідь — друге. Але наш мозок за замовчуванням вирішує, що все про нас.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">3</span><h4>Техніка «скляний щит»</h4></div>
+  <p>Візуалізація: уявіть прозорий щит між вами і співрозмовником. Ви бачите і чуєте людину, але <strong>емоційний заряд не проходить наскрізь</strong>. Ви можете свідомо вибирати, що пропустити до себе, а що — ні. Це не байдужість — це захист вашого ресурсу.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">4</span><h4>Поставте межу — спокійно і чітко</h4></div>
+  <p>Якщо на вас кричать або ображають — ви маєте право зупинити це. Без агресії у відповідь, але твердо.</p>
+  <div class="ex ex-g">«Я хочу тебе почути і допомогти. Але коли на мене кричать — мені складно слухати. Давай спробуємо інакше.»</div>
+  <p>Для керівника це особливо важливо: <strong>ваша реакція на агресію стає моделлю</strong> для всієї команди. Якщо ви мовчки терпите — команда зчитує: тут можна кричати. Якщо ви відповідаєте спокійно і з межею — це створює культуру.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">5</span><h4>Скиньте стрес через тіло</h4></div>
+  <p>Після важкої розмови тіло тримає напругу — кортизол не зникає сам. <strong>Помийте руки холодною водою</strong> (вагусний нерв), <strong>зробіть 10 глибоких вдихів</strong> (активує парасимпатику), <strong>пройдіться 5 хвилин</strong>. Це не «езотерика» — це фізіологічна розрядка.</p></div></div>
+
+  <div class="card card-a"><h3>Коротко</h3><p><strong>Деескалюйте:</strong> тон, емоція, потреба, пауза, один на один. <strong>Не провокуйте:</strong> без узагальнень, без «чому ти», без порівнянь. <strong>Захищайте себе:</strong> відділяйте чуже від свого, ставте межі спокійно, скидайте стрес фізично.</p><button class="btn btn-p" style="margin-top:12px" onclick="cm('rules')">Далі: менеджер між двох вогнів</button></div>`;
+}
+
+// ═══ SANDWICH ═══
+function mSw(){
+  return`<div class="card"><h2>Менеджер між двох вогнів</h2><p>Ви — міст між командою і керівництвом. Зверху — стратегія, тиск, вимоги. Знизу — втома, очікування, потреба в підтримці. І ви — посередині, з обмеженим ресурсом і необмеженою відповідальністю. Цей блок — про три найскладніші комунікаційні задачі в цій позиції.</p></div>
+
+  ${ms([['75%','менеджерів<br>відчувають вигорання'],['40%','шукають нову<br>роботу'],['3x','частіше звільняються<br>ніж інші рівні']])}
+
+  <div class="sci sci-w"><div class="sci-ic">!</div><div><h4>Чому «сендвіч-позиція» так виснажує</h4>
+  <p>Дослідження Harvard Business Review 2025 показало, що <strong>середня і вища управлінська ланка має найнижчий рівень психологічної безпеки</strong> в організації — нижчий, ніж у фронтлайн-працівників і навіть C-level.</p>
+  <p>Причина: ви маєте всю відповідальність за виконання, але не завжди повний контекст рішень зверху. Ви мусите транслювати стратегію, з якою іноді самі не згодні. І одночасно — підтримувати людей, які дивляться на вас як на «того, хто знає, що відбувається».</p>
+  <p><strong>Ця позиція вимагає окремих комунікаційних навичок.</strong></p></div></div>
+
+  <div class="card"><h3>Задача 1: Каскадувати непопулярне рішення</h3>
+  <p>Зверху прийшло рішення, з яким ви можете бути не згодні. Але команда дивиться на вас і чекає пояснення.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>Не знецінюйте і не саботуйте</h4></div>
+  <p>Спокуса велика: «Ну, нам сказали робити так...» або «Я теж не згоден, але що поробиш.» Такі фрази підривають довіру і до вас, і до компанії. Команда зчитує: <strong>нашим керівником не керують — ним командують. Він не лідер, він листоноша.</strong></p>
+  <div class="ex ex-b">«Черговий геніальний план зверху...» (навіть жартома — руйнує авторитет)</div></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Поясніть «чому» — навіть якщо самі не на 100% згодні</h4></div>
+  <p>Знайдіть логіку рішення і поясніть контекст. Люди приймають навіть складне, коли розуміють причину. Якщо не знаєте причину — скажіть прямо і пообіцяйте з'ясувати.</p>
+  <div class="ex ex-g">«Ситуація на ринку змінилась, і компанія прийняла рішення [X], щоб [причина]. Я розумію, що це складно. Давайте обговоримо, як ми можемо до цього адаптуватись.»</div></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">3</span><h4>Визнайте емоції команди</h4></div>
+  <p>«Я розумію, що це не те, на що ви розраховували. Ваші почуття — нормальні. У мене теж є запитання.» Це не слабкість — це <strong>чесність, яка створює довіру</strong>.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">4</span><h4>Покажіть, що підконтрольно</h4></div>
+  <p>Навіть у жорстких рамках є те, на що ви впливаєте. Фокусуйтесь на цьому: <strong>«Ми не можемо змінити [X]. Але ми можемо вирішити [Y] — і я хочу це зробити разом з вами.»</strong> Це переводить команду з безпорадності в дію.</p></div></div>
+
+  <div class="sep"></div>
+
+  <div class="card"><h3>Задача 2: Сказати «ні» вгору</h3>
+  <p>Одна з найважливіших і найскладніших навичок керівника — захистити свою команду перед тиском зверху, коли вимоги нереалістичні.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>«Ні» — це не бунт, а управлінська відповідальність</h4></div>
+  <p>Погодитись на нереалістичне і провалити — завжди гірше, ніж одразу запропонувати альтернативу. Коли ви кажете «ні» з рішенням — ви захищаєте не себе, ви захищаєте результат. І це робить вас ціннішим керівником.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Формула: факт + наслідок + альтернатива</h4></div>
+  <div class="ex ex-g">«Якщо ми візьмемо весь обсяг зараз [факт], якість впаде і ми втратимо довіру клієнтів [наслідок]. Пропоную розбити на два етапи з проміжним результатом через тиждень [альтернатива].»</div>
+  <div class="ex ex-b">«Ні, це неможливо» (без пояснення — звучить як опір)</div></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">3</span><h4>Говоріть мовою бізнесу, а не емоцій</h4></div>
+  <p>«Люди втомились» — це ваша правда, але керівник зверху може почути «скаржиться». <strong>«Плинність зросла на 15% за квартал, і ось що це коштує в грошах і часі»</strong> — це мова, яку розуміють і чують на всіх рівнях.</p></div></div>
+
+  <div class="sep"></div>
+
+  <div class="card"><h3>Задача 3: Комунікувати невизначеність</h3>
+  <p>В умовах, в яких ми живемо, менеджер дуже часто не знає відповідей. Що буде завтра. Чи будуть скорочення. Як зміниться стратегія. І команда це відчуває.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>«Я не знаю» — це лідерська навичка</h4></div>
+  <p>Удавати, що знаєте, коли не знаєте — руйнує довіру швидше, ніж чесність. Люди завжди відчувають фальш. А відвертість — навпаки, зміцнює авторитет.</p>
+  <div class="ex ex-g">«Я зараз не маю відповіді на це. Але я з'ясую до п'ятниці і повернусь до вас з тим, що знатиму.»</div></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Давайте «острівці визначеності»</h4></div>
+  <p>Коли все навколо невизначено — знайдіть те, що <strong>точно відомо</strong>, і скажіть це вголос. Це створює опору: «Я не знаю, яким буде наступний квартал. Але я знаю, що наша команда потрібна, що ваша робота має значення, і ось що ми робимо цього тижня.»</p></div></div>
+
+  <div class="card card-a"><h3>Коротко</h3><p>Каскадуйте чесно, навіть коли не згодні. Кажіть «ні» вгору через факти і альтернативи. Визнавайте невизначеність — і давайте «острівці» ясності. <strong>Ваша позиція між двох вогнів — це не пастка, це місток.</strong></p><button class="btn btn-p" style="margin-top:12px" onclick="cm('sandwich')">Далі: лідер як батарейка</button></div>`;
+}
+
+// ═══ BATTERY ═══
+function mBt(){
+  return`<div class="card"><h2>Лідер як батарейка</h2><p>Цей блок — можливо, найособистіший. Він про те, що ваш емоційний стан — це не тільки ваша приватна справа. Він транслюється на кожну людину навколо вас. І це одночасно і велика відповідальність, і причина, чому турбуватися про себе — це не розкіш.</p></div>
+
+  ${ms([['70%','добробуту команди<br>= ваш стан як лідера'],['43%','менеджерів вигоріли<br>(+10% до топ-рівня)']])}
+
+  <div class="sci sci-w"><div class="sci-ic">!</div><div><h4>Емоційне зараження — це не метафора</h4>
+  <p>Дослідження Gallup: менеджер визначає <strong>до 70% варіативності</strong> в залученості та добробуті команди. Це більше, ніж зарплата, умови або стратегія компанії.</p>
+  <p>Коли ви заходите в кімнату або на зустріч виснаженим, з напруженим обличчям, з коротким тоном — <strong>команда зчитує це за секунди</strong>. Навіть якщо ви нічого не сказали. Дзеркальні нейрони працюють автоматично: люди підсвідомо калібрують свій стан під стан лідера.</p>
+  <p><strong>Ваш стан — це повідомлення. І його чують голосніше, ніж ваші слова.</strong></p></div></div>
+
+  <div class="sci"><div class="sci-ic">1</div><div><h4>Що це означає для вас</h4>
+  <p>Якщо ви вигоріли — ваша команда вигорить швидше. Не тому, що ви «погано впливаєте», а тому, що вони підсвідомо калібруються під вас. Це біологія.</p>
+  <p><strong>Турбуватися про свій ресурс — це не егоїзм і не розкіш. Це частина вашої роботи як керівника.</strong> Так само, як ви стежите за бюджетом або термінами — варто стежити за своїм внутрішнім ресурсом. Бо від нього залежить все інше.</p></div></div>
+
+  <div class="sep"></div>
+
+  <div class="card"><h3>Compassion fatigue: коли емпатія вичерпується</h3>
+  <p>Окрема тема, яка рідко обговорюється, але знайома кожному керівнику.</p>
+
+  <div class="sci"><div class="sci-ic">2</div><div><h4>Що це таке</h4>
+  <p>Ви — та людина, до якої приходять зі своїми проблемами. Ваша команда, ваші колеги-менеджери, іноді навіть ваше керівництво. Ви слухаєте, підтримуєте, розруливаєте, шукаєте рішення. І в якийсь момент відчуваєте: <strong>я більше не можу співчувати</strong>.</p>
+  <p>Це не означає, що ви стали черствим або поганим керівником. Це означає, що <strong>емпатія має біологічний ліміт</strong>. І ваш — вичерпався. Це називається compassion fatigue, і це реальний стан з конкретними симптомами.</p></div></div>
+
+  <div class="sci sci-r"><div class="sci-ic">3</div><div><h4>Як виглядає compassion fatigue</h4>
+  <p>Роздратування на людей, які приходять зі своїми проблемами (замість звичного бажання допомогти). Внутрішній цинізм: «Та скільки можна скиглити». Бажання «закритися» від чужих емоцій, уникнення розмов. Відчуття провини за те, що ви не можете більше підтримувати так, як раніше.</p>
+  <p><strong>Якщо впізнали себе — це не вирок. Це сигнал, що потрібно діяти.</strong></p></div></div>
+
+  <div class="sci sci-g"><div class="sci-ic">4</div><div><h4>Що з цим робити</h4>
+  <p><strong>Визнайте ліміт.</strong> Ви не безмежне джерело підтримки — і не повинні бути. Ваша команда потребує від вас рішення і напрямок, а не цілодобову терапію.</p>
+  <p><strong>Делегуйте підтримку.</strong> Не все має проходити через вас. HR, психолог, колеги, зовнішні програми підтримки — це не «скидання» відповідальності, це побудова системи.</p>
+  <p><strong>Ставте межі з повагою.</strong> «Я хочу тебе підтримати, і мені це важливо. Але зараз у мене немає ресурсу на глибоку розмову. Давай домовимось на завтра о 10?» Це чесність, а не відмова.</p>
+  <p><strong>Поповнюйте свідомо.</strong> Що дає вам енергію? Рух, тиша, розмова з кимось, хто підтримує саме вас? Робіть це регулярно і свідомо — а не «коли залишиться час» (не залишиться).</p></div></div></div>
+
+  <div class="sep"></div>
+
+  <div class="card"><h3>Ваш стан = ваше повідомлення</h3>
+  <p>Кілька конкретних практик для щоденного використання.</p>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">1</span><h4>Скануйте себе перед важливою зустріччю</h4></div>
+  <p>Одне запитання: <strong>«Що я зараз транслюю?»</strong> Якщо відповідь — втому, тривогу, роздратування — зробіть паузу перед входом. 5 глибоких вдихів, розправте плечі. Це змінює і ваш фізичний стан, і те, що зчитає команда.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">2</span><h4>Називайте свій стан вголос — коли доречно</h4></div>
+  <div class="ex ex-g">«У мене був важкий день, тому зараз я можу бути менш уважним, ніж хотів би. Якщо щось пропущу — скажіть мені.»</div>
+  <p>Це не слабкість. Це <strong>щирість, яка дає команді дозвіл теж бути чесними</strong> про свій стан.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">3</span><h4>Не будьте «сильним» на показ</h4></div>
+  <p>«Я тримаюсь, мені нічого» — ізолює вас і транслює команді: тут не можна бути вразливим. А якщо тут не можна бути вразливим — тут не можна бути чесним. А без чесності не буває ні довіри, ні реальної ефективності.</p></div>
+
+  <div class="rule"><div class="rule-head"><span class="rule-num">4</span><h4>Знайдіть свій «peer support»</h4></div>
+  <p>Менеджери рідко просять допомогу — бо звикли її давати. Але ви теж людина. <strong>Знайдіть колегу-менеджера вашого рівня</strong>, з яким можна поговорити чесно, без маски і без наслідків. Це не терапія — це нормальна людська потреба, яку не закриє жоден інструмент управління.</p></div></div>
+
+  <div class="card card-a"><h3>Коротко</h3><p>Ваш стан каскадується на команду — це біологія, не вибір. Compassion fatigue — реальна, і потребує меж, а не героїзму. <strong>Турбуватися про свій ресурс — це не егоїзм. Це те, що дозволяє вам турбуватися про інших.</strong></p><button class="btn btn-p" style="margin-top:12px" onclick="cm('battery')">Далі: NVC-формула</button></div>`;
+}
+
+// ═══ NVC ═══
+const NV=[{n:1,t:"Спостереження",s:"Факти без оцінок",g:"«За останній тиждень зустріч переносилась тричі»",b:"«Ти вічно все зриваєш»",p:"Описуйте як камера — тільки те, що можна побачити або почути. Без інтерпретацій, ярликів, узагальнень."},{n:2,t:"Почуття",s:"Що я відчуваю",g:"«Я відчуваю тривогу і розгубленість»",b:"«Мене дратує твоя безвідповідальність»",p:"Називайте свою емоцію — а не оцінку іншої людини. «Я відчуваю» — не «ти мене змушуєш відчувати»."},{n:3,t:"Потреба",s:"Що мені важливо",g:"«Мені важлива передбачуваність і чіткість»",b:"«Ти маєш робити як домовлялись»",p:"За кожною емоцією стоїть потреба: у справедливості, повазі, безпеці, ясності, підтримці. Називаючи потребу, ви пояснюєте «чому» — і це знімає захисну реакцію."},{n:4,t:"Прохання",s:"Конкретна дія",g:"«Чи можемо домовитись про дедлайн — за день?»",b:"«Щоб більше такого не було»",p:"Конкретно (не абстрактно), позитивно (що зробити, а не що не робити), з вибором (прохання, не вимога)."}];
+function mNv(){
+  return`<div class="card"><h2>NVC: 4 кроки замість автоматичної реакції</h2><p>Ненасильницька комунікація за Маршаллом Розенбергом — це не «м'яка» техніка для тренінгів. Це алгоритм, який дає <strong>структуру там, де зазвичай хаос</strong>. Дослідження 2024 року серед медичних працівників (середовище з високим стресом) підтвердили: NVC знижує конфлікти, зменшує вигорання і покращує командну роботу.</p><p>Для керівників це особливо цінно: коли мигдалина перехопила управління, а префронтальна кора «на мінімалках» — вам потрібен <strong>простий, чіткий алгоритм</strong>, який можна застосувати навіть на автопілоті.</p></div>
+  ${NV.map(s=>`<div class="nvc"><div class="nvc-n">${s.n}</div><div class="nvc-c"><h4>${s.t} <span style="font-weight:400;color:var(--txt-l)">— ${s.s}</span></h4><p>${s.p}</p><div class="nvc-ex"><span style="color:var(--ok)">+</span> ${s.g}</div><div class="nvc-ex" style="border-color:#FFCDD2"><span style="color:var(--bad)">–</span> ${s.b}</div></div></div>`).join('')}
+  <div class="card card-a"><h3>Формула</h3><p style="font-style:italic;font-size:15px;margin:8px 0;color:var(--txt)">"Коли [факт], я відчуваю [емоція], тому що мені важливо [потреба]. Чи можемо ми [конкретне прохання]?"</p><p>Не обов'язково використовувати всі 4 кроки щоразу. Іноді достатньо одного: описати факт без оцінки — і розмова вже піде інакше. Або назвати свою емоцію — і напруга спаде. <strong>Навіть частковий NVC краще, ніж автоматична реакція.</strong></p><button class="btn btn-p" style="margin-top:12px" onclick="cm('nvc')">Спробувати на практиці</button></div>`;
+}
+
+// ═══ ROLEPLAY ═══
+const SC=[{id:1,t:"Колега на межі",su:"До вас приходить людина з команди і каже: «Я більше не можу. Хочу звільнитись.» Ви бачите, що вона виснажена.",st:[{q:"Колега перед вами:\n«Все, я написала заяву. Мені байдуже.»",o:[{t:"«Зачекай, давай спочатку поговоримо. Сідай. Я тебе слухаю.»",q:"good",f:"Ви не кинулись рятувати або переконувати. Ви зупинились і дали простір. Це найважливіший перший крок."},{t:"«Не поспішай з рішенням. Ти просто втомилась, це пройде.»",q:"mid",f:"Намір хороший, але «це пройде» знецінює. Спочатку почуйте — потім заспокоюйте."},{t:"«Ну що ж, якщо вирішила — давай заяву.»",q:"bad",f:"Закриває розмову. За «хочу звільнитись» часто стоїть крик «помітьте, що мені важко»."}]},{q:"«Я не спала всю ніч. І так вже місяць. Мені ніхто не допомагає.»",o:[{t:"«Я чую, що тобі дуже важко зараз. Що забирає найбільше сил?»",q:"good",f:"Ви назвали емоцію + поставили відкрите запитання. Людина відчуває: мене чують."},{t:"«А ти пробувала звернутись до психолога?»",q:"mid",f:"Порада зарано. Спочатку — вислухати. Потім — рішення."},{t:"«Всім зараз важко. Подивись на інших.»",q:"bad",f:"Порівняння = знецінення. Закриває довіру."}]},{q:"«Я просто хочу, щоб хтось помітив, що мені важко.»",o:[{t:"«Я помічаю. І мені це важливо. Давай разом подумаємо, що можна змінити вже цього тижня.»",q:"good",f:"Визнали потребу, не обіцяєте неможливого, пропонуєте конкретний наступний крок."},{t:"«Я зроблю все, що зможу. Завтра все владнаю.»",q:"mid",f:"Обіцяти «все владнаю» — ризик. Краще один конкретний крок."},{t:"«Я ж не можу за всіх відповідати.»",q:"bad",f:"Людина просила підтримки — отримала дистанцію."}]}]},{id:2,t:"Погана новина для керівника",su:"Вам потрібно повідомити вищому керівництву, що кілька ключових людей збираються звільнитись.",st:[{q:"Керівник:\n«У мене 10 хвилин. Що там?»",o:[{t:"«У нас ризик втратити трьох ключових людей протягом місяця. Я підготував аналіз і пропозицію.»",q:"good",f:"Чітко, по суті, з рішенням — саме так починається розмова з зайнятим керівником."},{t:"«Ситуація з командою складна, люди незадоволені...»",q:"mid",f:"Занадто загально. Зайнятий керівник чекає конкретики."},{t:"«Все нормально, просто хотів обговорити...»",q:"bad",f:"Пом'якшення — пастка. Не зрозуміє серйозність."}]},{q:"Керівник нахмурився:\n«І що ти пропонуєш? Грошей на підвищення немає.»",o:[{t:"«Вартість заміни цих людей — вдвічі більша за утримання. Є три кроки, які не потребують бюджету.»",q:"good",f:"Бізнес-логіка + безкоштовні рішення. Це мова, яку чують зверху."},{t:"«Може, хоча б невеличке підвищення?»",q:"mid",f:"Ви почули «грошей немає» і все одно просите. Тупик."},{t:"«Якщо нічого не змінювати — вони підуть. Попереджаю.»",q:"bad",f:"Ультиматум. Тиск замість партнерства."}]}]},{id:3,t:"Конфлікт двох людей",su:"Двоє ваших людей не розмовляють тиждень після суперечки. Це вже впливає на всю команду.",st:[{q:"Перша людина:\n«Я не буду з нею працювати. Нехай сама розбирається.»",o:[{t:"«Розумію, що ситуація неприємна. Розкажи — що для тебе найважливіше в цьому конфлікті?»",q:"good",f:"Ви не стали на бік і шукаєте глибинну потребу — зазвичай це справедливість або повага."},{t:"«Вам обом треба заспокоїтись і працювати як дорослі.»",q:"mid",f:"Логічно, але знецінює. Від наказу заспокоїтись ніхто ще не заспокоївся."},{t:"«Я чув, що сталося. Вона була неправа, я з нею поговорю.»",q:"bad",f:"Ставати на бік — найгірше. Поглиблює конфлікт і підриває довіру другої сторони."}]},{q:"Людина розповіла версію і питає:\n«Ну і що ви з цим будете робити?»",o:[{t:"«Дякую, що розповіла. Я хочу почути і другу сторону. Потім ми втрьох сядемо і домовимось про правила.»",q:"good",f:"Системний підхід: вислухати обох → спільна розмова → правила. Ви створюєте систему, а не латаєте дірку."},{t:"«Я поговорю з нею і все владнаю, не хвилюйся.»",q:"mid",f:"Ви берете роль рятівника. Тимчасово допоможе — але не вчить людей."},{t:"«Розбирайтесь самі. Якщо не можете — будуть наслідки.»",q:"bad",f:"Погроза не вирішує конфлікт. Ваша роль — створити простір для діалогу."}]}]}];
+function mRp(){
+  if(as){const sc=SC.find(s=>s.id===as);const st=sc.st[ss];const il=ss===sc.st.length-1;
+    return`<button class="btn btn-o btn-s" style="margin-bottom:12px" onclick="as=null;ss=0;sp=null;rM()">Назад до сценаріїв</button>
+    <div class="sc-setup"><div style="font-size:12px;font-weight:600;color:var(--pri);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${sc.t} · Крок ${ss+1} з ${sc.st.length}</div>${ss===0?`<div class="sc-setup-t">${sc.su}</div>`:''}</div>
+    <div class="sc-sit"><div class="sc-sit-q">${st.q}</div>${st.o.map((o,i)=>`<button class="sc-opt${sp!==null?(sp===i?' '+o.q:' dim'):''}" onclick="pO(${i})">${o.t}</button>`).join('')}
+    ${sp!==null?`<div class="sc-fb ${st.o[sp].q}">${st.o[sp].f}</div><div style="text-align:right;margin-top:8px"><button class="btn btn-p btn-s" onclick="nS(${il})">${il?'Завершити сценарій':'Далі'}</button></div>`:''}</div>`;}
+  return`<div class="card"><h2>Практика: оберіть реакцію</h2><p>Три ситуації, які знайомі кожному керівнику. Оберіть варіант реакції і отримайте зворотний зв'язок. Тут немає «правильних» відповідей — є більш і менш ефективні. Пройдіть хоча б 2 сценарії.</p></div>
+  ${SC.map(sc=>{const r=sr[sc.id];return`<div class="sc-pick" ${r?'style="opacity:.7;cursor:default"':`onclick="sS(${sc.id})"`}><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="sc-pick-t">${sc.t}</div><div class="sc-pick-d">${sc.st.length} кроки</div></div>${r?`<div style="font-size:20px;font-weight:700;color:${r.s/r.m>.7?'var(--ok)':r.s/r.m>.4?'var(--warn)':'var(--bad)'}">${r.s}/${r.m}</div>`:''}</div></div>`;}).join('')}
+  ${Object.keys(sr).length>=2?'<div style="text-align:center;margin-top:12px"><button class="btn btn-p" onclick="cm(\'roleplay\')">Далі: рефлексія і фініш</button></div>':''}`;
+}
+function sS(id){as=id;ss=0;sp=null;sps=[];rM();}
+function pO(i){if(sp!==null)return;sp=i;sps.push(SC.find(s=>s.id===as).st[ss].o[i].q);rM();}
+function nS(il){if(il){const m={good:3,mid:2,bad:1};sr[as]={s:sps.reduce((a,q)=>a+m[q],0),m:sps.length*3};as=null;ss=0;sp=null;}else{ss++;sp=null;}rM();}
+
+// ═══ FINISH ═══
+const RF=[{t:"Яка ситуація найбільше чіпляє вас як керівника?",y:"single",o:["Говорити «ні» команді","Доносити погані новини вгору","Конфлікт між людьми в команді","Колега вигорів і я не знаю як допомогти","Мене критикують або не чують","Каскадувати рішення, з яким не згоден/на"]},{t:"Що відчуваєте у складній розмові?",y:"multi",o:["Тривогу — боюсь зробити гірше","Роздратування — чому це знову на мені","Безсилля — нічого не зміниться","Провину — мав/ла зреагувати раніше","Розгубленість — не знаю що сказати","Бажання уникнути"]},{t:"Яка ваша типова реакція на стрес?",y:"single",o:["«Бий» — стаю різкішим/ою","«Тікай» — уникаю, відкладаю","«Завмри» — мовчу, погоджуюсь","Залежить від ситуації"]},{t:"Одна річ, яку хочу спробувати цього тижня:",y:"single",o:["«Я бачу / я відчуваю» замість «Ти завжди...»","Пауза 5 хвилин перед складною розмовою","«Що тобі зараз потрібно?» замість порад","Факт + наслідок + альтернатива для керівництва","Назвати свій стан вголос перед командою","Дозволити собі не вирішувати все одразу"]}];
+function mFn(){
+  if(rs){const bs=['Діагностика','Мозок і стрес','Агресія','Як діяти','Між вогнів','Батарейка','NVC','Практика'];const ids=['burnout','science','toxic','rules','sandwich','battery','nvc','roleplay'];
+    return`<div class="card" style="text-align:center;padding:36px 24px"><h2 style="margin:10px 0">Дякую, що пройшли гайд!</h2><p style="max-width:460px;margin:0 auto 16px">Не намагайтесь змінити все одразу. Візьміть одну річ — ту, яку обрали в рефлексії — і спробуйте цього тижня. Маленькі зміни в тому, як ми говоримо — змінюють те, як ми почуваємось і як почуваються люди навколо нас.</p><div class="badges">${bs.map((b,i)=>`<span class="badge ${dn.includes(ids[i])?'badge-on':'badge-off'}">${b}</span>`).join('')}</div><p style="font-size:12px;color:var(--txt-m);margin-top:20px">І пам'ятайте: якщо вам потрібна підтримка — я на зв'язку.<br><strong style="color:var(--pri)">Юлія, HRD</strong></p></div>`;}
+  const fl=Object.keys(ra).filter(k=>(ra[k]||[]).length>0).length;
+  return`<div class="card"><h2>Рефлексія і фініш</h2><p>Останній крок. Просто оберіть те, що відгукується — без потреби щось писати або пояснювати. Це для вас.</p></div><div class="card">${RF.map((s,i)=>`<div class="ref-sec"><div class="ref-sec-hdr">${s.t}</div><div>${s.o.map(o=>`<button class="ref-chip${(ra[i]||[]).includes(o)?' on':''}" onclick="tR(${i},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div></div>`).join('')}<div style="text-align:center;margin-top:16px"><button class="btn btn-a" ${fl<3?'disabled style="opacity:.4"':''} onclick="rs=true;cm('roleplay');rM()">Завершити гайд</button></div></div>`;
+}
+function tR(i,o){const s=RF[i];const c=ra[i]||[];if(s.y==='single')ra[i]=[o];else ra[i]=c.includes(o)?c.filter(x=>x!==o):[...c,o];rM();}
+</script>
+</body>
+</html>
